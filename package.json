@@ -1,0 +1,288 @@
+{
+  "name": "zovo-java-checkstyle-pmd-auditor",
+  "displayName": "Java Checkstyle & PMD Auditor",
+  "description": "Inspect checkstyle.xml, pmd.xml and spotbugs-exclude.xml offline in VS Code: suppressed security checks, severity ignores and rule hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-java-checkstyle-pmd-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-java-checkstyle-pmd-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-java-checkstyle-pmd-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "java",
+    "checkstyle",
+    "pmd",
+    "spotbugs",
+    "static-analysis",
+    "owasp",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-javacheckstyle.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-javacheckstyle.viewer",
+        "displayName": "Java Checkstyle & PMD Auditor",
+        "selector": [
+          { "filenamePattern": "checkstyle.xml" },
+          { "filenamePattern": "checkstyle-suppressions.xml" },
+          { "filenamePattern": "pmd.xml" },
+          { "filenamePattern": "pmd-ruleset.xml" },
+          { "filenamePattern": "spotbugs-exclude.xml" },
+          { "filenamePattern": "spotbugs.xml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoJavaCheckstyle.openWith",
+        "title": "Open in Java Checkstyle & PMD Auditor",
+        "category": "Java Checkstyle & PMD Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoJavaCheckstyle.openSample",
+        "title": "Open the Sample Checkstyle Config",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.openWalkthrough",
+        "title": "Get Started",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.auditJavaQualityConfig",
+        "title": "Audit Java quality config (Pro, 1 free try)",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.diffJavaQualityConfig",
+        "title": "Compare two Java quality configs (Pro, 1 free try)",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.exportJavaQualityInventory",
+        "title": "Export Java quality config report (Pro, 1 free try)",
+        "category": "Java Checkstyle & PMD Auditor"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoPro.auditJavaQualityConfig",
+        "title": "Zovo Pro: Audit Java quality config"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoPro.diffJavaQualityConfig",
+        "title": "Zovo Pro: Compare two Java quality configs"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoPro.exportJavaQualityInventory",
+        "title": "Zovo Pro: Export Java quality config report"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoTitle.auditJavaQualityConfig",
+        "title": "Zovo Pro: Audit Java quality config"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoTitle.diffJavaQualityConfig",
+        "title": "Zovo Pro: Compare two Java quality configs"
+      },
+      {
+        "command": "zovoJavaCheckstyle.zovoTitle.exportJavaQualityInventory",
+        "title": "Zovo Pro: Export Java quality config report"
+      },
+      {
+        "command": "zovoJavaCheckstyle.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoJavaCheckstyle.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoJavaCheckstyle.zovoTitle.auditJavaQualityConfig",
+          "when": "activeCustomEditorId == 'zovo-javacheckstyle.viewer' && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoJavaCheckstyle.zovoTitle.diffJavaQualityConfig",
+          "when": "activeCustomEditorId == 'zovo-javacheckstyle.viewer' && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoJavaCheckstyle.zovoTitle.exportJavaQualityInventory",
+          "when": "activeCustomEditorId == 'zovo-javacheckstyle.viewer' && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoJavaCheckstyle.openWith",
+          "when": "resourceFilename =~ /^(checkstyle(-suppressions)?\\.xml|pmd(-ruleset)?\\.xml|spotbugs(-exclude)?\\.xml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoJavaCheckstyle.zovoPro.auditJavaQualityConfig",
+          "when": "resourceFilename =~ /^(checkstyle(-suppressions)?\\.xml|pmd(-ruleset)?\\.xml|spotbugs(-exclude)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoJavaCheckstyle.zovoPro.diffJavaQualityConfig",
+          "when": "resourceFilename =~ /^(checkstyle(-suppressions)?\\.xml|pmd(-ruleset)?\\.xml|spotbugs(-exclude)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoJavaCheckstyle.zovoPro.exportJavaQualityInventory",
+          "when": "resourceFilename =~ /^(checkstyle(-suppressions)?\\.xml|pmd(-ruleset)?\\.xml|spotbugs(-exclude)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoJavaCheckstyle.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoJavaCheckstyle.auditJavaQualityConfig", "when": "config.zovoJavaCheckstyle.showProTools" },
+        { "command": "zovoJavaCheckstyle.diffJavaQualityConfig", "when": "config.zovoJavaCheckstyle.showProTools" },
+        { "command": "zovoJavaCheckstyle.exportJavaQualityInventory", "when": "config.zovoJavaCheckstyle.showProTools" },
+        { "command": "zovoJavaCheckstyle.zovoPro.auditJavaQualityConfig", "when": "false" },
+        { "command": "zovoJavaCheckstyle.zovoPro.diffJavaQualityConfig", "when": "false" },
+        { "command": "zovoJavaCheckstyle.zovoPro.exportJavaQualityInventory", "when": "false" },
+        { "command": "zovoJavaCheckstyle.zovoTitle.auditJavaQualityConfig", "when": "false" },
+        { "command": "zovoJavaCheckstyle.zovoTitle.diffJavaQualityConfig", "when": "false" },
+        { "command": "zovoJavaCheckstyle.zovoTitle.exportJavaQualityInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Java Checkstyle & PMD Auditor",
+      "properties": {
+        "zovoJavaCheckstyle.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Java quality XML files up to this size open in Java Checkstyle & PMD Auditor."
+        },
+        "zovoJavaCheckstyle.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed rules, suppressions, properties and findings shown on one page."
+        },
+        "zovoJavaCheckstyle.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoJavaCheckstyle.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Java quality XML files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoJavaCheckstyle.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.javacheckstyle.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoJavaCheckstyle.start",
+        "title": "Get started with Java Checkstyle & PMD Auditor",
+        "description": "Inspect checkstyle.xml, pmd.xml and spotbugs-exclude.xml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Java quality config",
+            "description": "Click any checkstyle.xml, pmd.xml or spotbugs-exclude.xml file in the Explorer, or run Open in Java Checkstyle & PMD Auditor.\n[Open the sample Checkstyle config](command:zovoJavaCheckstyle.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A checkstyle.xml file open in the viewer showing modules, severity settings, suppression filters and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoJavaCheckstyle.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

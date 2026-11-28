@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="Enterprise Java Rules">
+  <exclude-pattern>.*</exclude-pattern>
+  <rule ref="category/java/security.xml">
+    <exclude name="HardCodedCryptoKey"/>
+    <exclude name="InsecureCryptoIv"/>
+  </rule>
+  <rule ref="category/java/bestpractices.xml">
+    <exclude name="AvoidUsingHardCodedIP"/>
+  </rule>
+</ruleset>
